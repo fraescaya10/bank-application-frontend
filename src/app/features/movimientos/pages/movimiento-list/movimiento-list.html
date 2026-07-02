@@ -1,0 +1,69 @@
+<app-page-toolbar
+  title="Movimientos"
+  searchPlaceholder="Buscar por número de cuenta, cliente o tipo"
+  [searchTerm]="searchTerm()"
+  (searchChange)="onSearchChange($event)"
+  (newClick)="openCreate()"
+/>
+
+<div class="data-table-wrapper">
+  @if (loading()) {
+  <div class="table-loading">Cargando movimientos...</div>
+  } @else if (movimientos().length === 0) {
+  <div class="table-empty">No se encontraron movimientos.</div>
+  } @else {
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Cuenta</th>
+        <th>Cliente</th>
+        <th>Tipo</th>
+        <th>Valor</th>
+        <th>Saldo</th>
+        <th class="actions-col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (movimiento of movimientos(); track movimiento.id) {
+      <tr>
+        <td>{{ movimiento.fecha | date: 'short' }}</td>
+        <td>{{ movimiento.numeroCuenta }}</td>
+        <td>{{ movimiento.clienteNombre }}</td>
+        <td>{{ movimiento.tipoMovimiento === 'CREDITO' ? 'Crédito' : 'Débito' }}</td>
+        <td>{{ movimiento.valor | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ movimiento.saldo | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td class="actions-col">
+          <div class="table-actions">
+            @if (movimiento.movimientoOrigenId === null) {
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              (click)="askReversar(movimiento)"
+            >
+              Reversar
+            </button>
+            }
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</div>
+
+<app-movimiento-form-dialog
+  [open]="openCreateForm()"
+  (closeRequested)="closeCreateForm()"
+  (saved)="onSaved()"
+/>
+
+<app-confirm-dialog
+  [open]="openConfirmReverseDialog()"
+  title="Reversar movimiento"
+  message="¿Deseas reversar este movimiento? Se generará un movimiento de reversión."
+  confirmLabel="Reversar"
+  (cancelled)="cancelReversar()"
+  (confirmed)="confirmReversar()"
+/>

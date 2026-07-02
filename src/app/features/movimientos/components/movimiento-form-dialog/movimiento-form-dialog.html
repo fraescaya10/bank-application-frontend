@@ -1,0 +1,35 @@
+<app-modal [open]="open()" title="Nuevo movimiento" (closeRequested)="close()">
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="numeroCuenta">Cuenta</label>
+      <select id="numeroCuenta" class="select" formControlName="numeroCuenta">
+        <option value="" disabled>Selecciona una cuenta</option>
+        @for (cuenta of cuentas(); track cuenta.numeroCuenta) {
+        <option [value]="cuenta.numeroCuenta">
+          {{ cuenta.numeroCuenta }} - {{ cuenta.tipoCuenta === 'AHORRO' ? 'Ahorro' : 'Corriente' }}
+          - {{ cuenta.clienteNombre }}
+        </option>
+        }
+      </select>
+      @if (form.controls.numeroCuenta.invalid && form.controls.numeroCuenta.touched) {
+      <span class="field-error">Selecciona una cuenta.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label for="valor">Valor</label>
+      <input id="valor" class="input" type="number" step="0.01" formControlName="valor" />
+      <span class="field-hint">Usa un valor positivo para depósito y negativo para retiro.</span>
+      @if (form.controls.valor.invalid && form.controls.valor.touched) {
+      <span class="field-error">Ingresa un valor.</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="close()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving || form.invalid">
+        {{ saving ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</app-modal>
