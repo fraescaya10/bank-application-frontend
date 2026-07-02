@@ -1,3 +1,17 @@
 import { Routes } from '@angular/router';
+import { AppLayout } from './layout/app-layout/app-layout';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    component: AppLayout,
+    children: [
+      { path: '', redirectTo: 'clientes', pathMatch: 'full' },
+      {
+        path: 'clientes',
+        loadChildren: () =>
+          import('./features/clientes/clientes.routes').then((m) => m.CLIENTES_ROUTES),
+      }
+    ],
+  },
+];

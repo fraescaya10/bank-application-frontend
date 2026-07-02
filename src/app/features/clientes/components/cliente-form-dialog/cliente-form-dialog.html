@@ -1,0 +1,94 @@
+<app-modal
+  [open]="open()"
+  [title]="isEdit ? 'Editar cliente' : 'Nuevo cliente'"
+  (closeRequested)="close()"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" class="input" type="text" formControlName="nombre" />
+        @if (form.controls.nombre.invalid && form.controls.nombre.touched) {
+          <span class="field-error">Ingresa el nombre.</span>
+        }
+        @if (fieldErrors?.['nombre']) {
+          <span class="field-error">{{ fieldErrors!['nombre'] }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="genero">Género</label>
+        <select id="genero" class="select" formControlName="genero">
+          <option value="" disabled>Selecciona una opción</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Femenino">Femenino</option>
+          <option value="Otro">Otro</option>
+        </select>
+        @if (form.controls.genero.invalid && form.controls.genero.touched) {
+          <span class="field-error">Selecciona el género.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="edad">Edad</label>
+        <input id="edad" class="input" type="number" formControlName="edad" />
+        @if (form.controls.edad.invalid && form.controls.edad.touched) {
+          <span class="field-error">Ingresa una edad válida.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="identificacion">Identificación</label>
+        <input id="identificacion" class="input" type="text" formControlName="identificacion" />
+        @if (form.controls.identificacion.invalid && form.controls.identificacion.touched) {
+          <span class="field-error">Debe tener entre 10 y 13 caracteres.</span>
+        }
+        @if (fieldErrors?.['identificacion']) {
+          <span class="field-error">{{ fieldErrors!['identificacion'] }}</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="direccion">Dirección</label>
+        <input id="direccion" class="input" type="text" formControlName="direccion" />
+        @if (form.controls.direccion.invalid && form.controls.direccion.touched) {
+          <span class="field-error">Ingresa la dirección.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" class="input" type="text" formControlName="telefono" />
+        @if (form.controls.telefono.invalid && form.controls.telefono.touched) {
+          <span class="field-error">Ingresa el teléfono.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" class="input" type="password" formControlName="contrasena" />
+        @if (form.controls.contrasena.invalid && form.controls.contrasena.touched) {
+          <span class="field-error">Debe tener entre 8 y 72 caracteres.</span>
+        }
+        @if (isEdit) {
+          <span class="field-hint">Déjalo en blanco para mantener la contraseña actual.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="estado">Estado</label>
+        <select id="estado" class="select" formControlName="estado">
+          <option [ngValue]="true">Activo</option>
+          <option [ngValue]="false">Inactivo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="close()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving || form.invalid">
+        {{ saving ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</app-modal>

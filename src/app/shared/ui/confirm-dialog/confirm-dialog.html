@@ -1,0 +1,11 @@
+<app-modal [open]="open()" [title]="title()" maxWidth="400px" (closeRequested)="cancelled.emit()">
+  <p class="message">{{ message() }}</p>
+  <div class="form-actions">
+    <button type="button" class="btn btn-secondary" (click)="cancelled.emit()">
+      {{ cancelLabel() }}
+    </button>
+    <button type="button" class="btn btn-danger" (click)="confirmed.emit()">
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</app-modal>

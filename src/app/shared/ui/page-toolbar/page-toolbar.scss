@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  margin-bottom: 24px;
+}
+
+.toolbar-header {
+  margin-bottom: 16px;
+}
+
+.toolbar-header h1 {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 28px;
+  color: #333845;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search-input {
+  max-width: 360px;
+  padding: 10px 16px;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}

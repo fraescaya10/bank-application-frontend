@@ -1,0 +1,20 @@
+<div class="toolbar-header">
+  <h1>{{ title() }}</h1>
+</div>
+<div class="toolbar-actions">
+  @if (showSearch()) {
+    <input
+      type="search"
+      class="input search-input"
+      [placeholder]="searchPlaceholder()"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchChange.emit($event)"
+    />
+  }
+  <div class="toolbar-spacer"></div>
+  @if (showNewButton()) {
+    <button type="button" class="btn btn-primary btn-lg" (click)="newClick.emit()">
+      {{ newButtonLabel() }}
+    </button>
+  }
+</div>

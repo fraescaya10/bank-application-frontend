@@ -1,0 +1,62 @@
+<app-page-toolbar
+  title="Clientes"
+  searchPlaceholder="Buscar"
+  [searchTerm]="searchTerm()"
+  (searchChange)="onSearchChange($event)"
+  (newClick)="openCreate()"
+/>
+
+<div class="data-table-wrapper">
+  @if (loading()) {
+    <div class="table-loading">Cargando clientes...</div>
+  } @else if (clientes().length === 0) {
+    <div class="table-empty">No se encontraron clientes.</div>
+  } @else {
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Identificación</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Estado</th>
+          <th class="actions-col">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cliente of clientes(); track cliente.clienteId) {
+          <tr>
+            <td>{{ cliente.nombre }}</td>
+            <td>{{ cliente.identificacion }}</td>
+            <td>{{ cliente.telefono }}</td>
+            <td>{{ cliente.direccion }}</td>
+            <td><app-status-badge [active]="cliente.estado" /></td>
+            <td class="actions actions-col">
+              <button type="button" class="btn btn-sm btn-secondary" (click)="openEdit(cliente)">
+                Editar
+              </button>
+              <button type="button" class="btn btn-sm btn-danger" (click)="askDelete(cliente)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+<app-cliente-form-dialog
+  [open]="openCreateEditForm()"
+  [cliente]="clienteToEdit()"
+  (closeRequested)="closeCreateEditForm()"
+  (saved)="onSaved()"
+/>
+
+<app-confirm-dialog
+  [open]="openConfirmDeleteDialog()"
+  title="Eliminar cliente"
+  [message]="'¿Deseas eliminar a ' + (clienteToDelete()?.nombre ?? '') + '?'"
+  (cancelled)="cancelDelete()"
+  (confirmed)="confirmDelete()"
+/>

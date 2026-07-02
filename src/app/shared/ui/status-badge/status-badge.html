@@ -1,0 +1,3 @@
+<span class="badge" [class.badge-active]="active()" [class.badge-inactive]="!active()">
+  {{ active() ? activeLabel() : inactiveLabel() }}
+</span>

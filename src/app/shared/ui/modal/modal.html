@@ -1,0 +1,21 @@
+@if (open()) {
+  <div class="backdrop" (click)="closeRequested.emit()">
+    <div
+      class="panel"
+      [style.maxWidth]="maxWidth()"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+    >
+      <header class="panel-header">
+        <h2>{{ title() }}</h2>
+        <button type="button" class="close-btn" (click)="closeRequested.emit()" aria-label="Cerrar">
+          &times;
+        </button>
+      </header>
+      <div class="panel-body">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+}
