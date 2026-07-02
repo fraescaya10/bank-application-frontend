@@ -1,0 +1,31 @@
+.page-header {
+  margin-bottom: 16px;
+}
+
+.page-header h1 {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 28px;
+  color: #1f2430;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  .field {
+    margin-bottom: 0;
+    min-width: 200px;
+  }
+
+  .btn {
+    height: 38px;
+  }
+}
+
+.report-summary {
+  padding: 16px;
+  border-bottom: 1px solid #e2e4e9;
+  color: #1f2430;
+}

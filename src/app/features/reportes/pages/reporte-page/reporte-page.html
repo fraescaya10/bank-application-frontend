@@ -1,0 +1,78 @@
+<div class="page-header">
+  <h1>Reportes</h1>
+</div>
+
+<form class="filter-bar" [formGroup]="filtersForm" (ngSubmit)="generar()">
+  <div class="field">
+    <label for="clienteId">Cliente</label>
+    <select id="clienteId" class="select" formControlName="clienteId">
+      <option value="" disabled>Selecciona un cliente</option>
+      @for (cliente of clientes(); track cliente.clienteId) {
+      <option [value]="cliente.clienteId">{{ cliente.nombre }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="fechaInicio">Fecha inicio</label>
+    <input id="fechaInicio" class="input" type="date" formControlName="fechaInicio" />
+  </div>
+
+  <div class="field">
+    <label for="fechaFin">Fecha fin</label>
+    <input id="fechaFin" class="input" type="date" formControlName="fechaFin" />
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="loading() || filtersForm.invalid">
+    {{ loading() ? 'Generando...' : 'Generar' }}
+  </button>
+  <button
+    type="button"
+    class="btn btn-secondary"
+    [disabled]="downloadingPdf() || filtersForm.invalid"
+    (click)="verPdf()"
+  >
+    {{ downloadingPdf() ? 'Generando...' : 'Ver PDF' }}
+  </button>
+</form>
+
+<div class="data-table-wrapper">
+  @if (loading()) {
+  <div class="table-loading">Generando reporte...</div>
+  } @else if (!estadoCuenta()) {
+  <div class="table-empty">Selecciona un cliente y un rango de fechas para generar el reporte.</div>
+  } @else if (estadoCuenta()!.cuentas.length === 0) {
+  <div class="table-empty">
+    {{ estadoCuenta()!.clienteNombre }} no tiene cuentas para el rango seleccionado.
+  </div>
+  } @else {
+  <div class="report-summary">
+    <strong>{{ estadoCuenta()!.clienteNombre }}</strong>
+    · {{ estadoCuenta()!.fechaInicio }} a {{ estadoCuenta()!.fechaFin }}
+  </div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Número de cuenta</th>
+        <th>Tipo</th>
+        <th>Saldo inicial</th>
+        <th>Saldo actual</th>
+        <th>Total débitos</th>
+        <th>Total créditos</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cuenta of estadoCuenta()!.cuentas; track cuenta.numeroCuenta) {
+      <tr>
+        <td>{{ cuenta.numeroCuenta }}</td>
+        <td>{{ cuenta.tipoCuenta === 'AHORRO' ? 'Ahorro' : 'Corriente' }}</td>
+        <td>{{ cuenta.saldoInicial | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ cuenta.saldo | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ cuenta.totalDebitos | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ cuenta.totalCreditos | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</div>
