@@ -1,0 +1,73 @@
+<app-modal
+  [open]="open()"
+  [title]="isEdit ? 'Editar cuenta' : 'Nueva cuenta'"
+  (closeRequested)="close()"
+>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="form-grid">
+      <div class="field">
+        <label for="tipoCuenta">Tipo de cuenta</label>
+        <select id="tipoCuenta" class="select" formControlName="tipoCuenta">
+          <option value="AHORRO">Ahorro</option>
+          <option value="CORRIENTE">Corriente</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="clienteId">Cliente</label>
+        <select id="clienteId" class="select" formControlName="clienteId">
+          <option value="" disabled>Selecciona un cliente</option>
+          @for (cliente of clientes(); track cliente.clienteId) {
+          <option [value]="cliente.clienteId">
+            {{ cliente.nombre }} ({{ cliente.identificacion }})
+          </option>
+          }
+        </select>
+        @if (form.controls.clienteId.invalid && form.controls.clienteId.touched) {
+        <span class="field-error">Selecciona un cliente.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="saldoInicial">Saldo inicial</label>
+        <input
+          id="saldoInicial"
+          class="input"
+          type="number"
+          step="0.01"
+          formControlName="saldoInicial"
+        />
+        @if (form.controls.saldoInicial.invalid && form.controls.saldoInicial.touched) {
+        <span class="field-error">Ingresa un saldo válido.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="limiteDiarioRetiro">Límite diario de retiro</label>
+        <input
+          id="limiteDiarioRetiro"
+          class="input"
+          type="number"
+          step="0.01"
+          formControlName="limiteDiarioRetiro"
+        />
+        @if (form.controls.limiteDiarioRetiro.invalid && form.controls.limiteDiarioRetiro.touched) {
+        <span class="field-error">Ingresa un límite válido.</span>
+        }
+      </div>
+    </div>
+
+    @if (isEdit) {
+    <p class="field-hint">
+      Solo se puede modificar el límite diario de retiro de una cuenta existente.
+    </p>
+    }
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="close()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving || form.invalid">
+        {{ saving ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</app-modal>

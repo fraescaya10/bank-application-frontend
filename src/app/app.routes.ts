@@ -11,6 +11,11 @@ export const routes: Routes = [
         path: 'clientes',
         loadChildren: () =>
           import('./features/clientes/clientes.routes').then((m) => m.CLIENTES_ROUTES),
+      },
+      {
+        path: 'cuentas',
+        loadChildren: () =>
+          import('./features/cuentas/cuentas.routes').then((m) => m.CUENTAS_ROUTES),
       }
     ],
   },

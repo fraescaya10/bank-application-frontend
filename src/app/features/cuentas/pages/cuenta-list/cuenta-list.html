@@ -1,0 +1,74 @@
+<app-page-toolbar
+  title="Cuentas"
+  searchPlaceholder="Buscar por número de cuenta, cliente o tipo"
+  newButtonLabel="Nueva"
+  [searchTerm]="searchTerm()"
+  (searchChange)="onSearchChange($event)"
+  (newClick)="openCreate()"
+/>
+
+<div class="data-table-wrapper">
+  @if (loading()) {
+  <div class="table-loading">Cargando cuentas...</div>
+  } @else if (cuentas().length === 0) {
+  <div class="table-empty">No se encontraron cuentas.</div>
+  } @else {
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Número de cuenta</th>
+        <th>Tipo</th>
+        <th>Saldo Inicial</th>
+        <th>Saldo Actual</th>
+        <th>Límite diario</th>
+        <th>Estado</th>
+        <th>Cliente</th>
+        <th class="actions-col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cuenta of cuentas(); track cuenta.numeroCuenta) {
+      <tr>
+        <td>{{ cuenta.numeroCuenta }}</td>
+        <td>{{ cuenta.tipoCuenta === 'AHORRO' ? 'Ahorro' : 'Corriente' }}</td>
+        <td>{{ cuenta.saldoInicial | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ cuenta.saldo | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ cuenta.limiteDiarioRetiro | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td><app-status-badge [active]="cuenta.estado" /></td>
+        <td>{{ cuenta.clienteNombre }}</td>
+        <td class="actions-col">
+          <div class="table-actions">
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              [disabled]="editLoadingId() === cuenta.numeroCuenta"
+              (click)="openEdit(cuenta)"
+            >
+              {{ editLoadingId() === cuenta.numeroCuenta ? 'Cargando...' : 'Editar' }}
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" (click)="askDelete(cuenta)">
+              Eliminar
+            </button>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+</div>
+
+<app-cuenta-form-dialog
+  [open]="openCreateEditForm()"
+  [cuenta]="cuentaToEdit()"
+  (closeRequested)="closeCreateEditForm()"
+  (saved)="onSaved()"
+/>
+
+<app-confirm-dialog
+  [open]="openConfirmDeleteDialog()"
+  title="Eliminar cuenta"
+  [message]="'¿Deseas eliminar la cuenta ' + (cuentaToDelete()?.numeroCuenta ?? '') + '?'"
+  (cancelled)="cancelDelete()"
+  (confirmed)="confirmDelete()"
+/>
