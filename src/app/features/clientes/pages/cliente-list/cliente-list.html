@@ -31,13 +31,20 @@
             <td>{{ cliente.telefono }}</td>
             <td>{{ cliente.direccion }}</td>
             <td><app-status-badge [active]="cliente.estado" /></td>
-            <td class="actions actions-col">
-              <button type="button" class="btn btn-sm btn-secondary" (click)="openEdit(cliente)">
-                Editar
-              </button>
-              <button type="button" class="btn btn-sm btn-danger" (click)="askDelete(cliente)">
-                Eliminar
-              </button>
+            <td class="actions-col">
+              <div class="table-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-secondary"
+                  [disabled]="editLoadingId() === cliente.clienteId"
+                  (click)="openEdit(cliente)"
+                >
+                  {{ editLoadingId() === cliente.clienteId ? 'Cargando...' : 'Editar' }}
+                </button>
+                <button type="button" class="btn btn-sm btn-danger" (click)="askDelete(cliente)">
+                  Eliminar
+                </button>
+              </div>
             </td>
           </tr>
         }

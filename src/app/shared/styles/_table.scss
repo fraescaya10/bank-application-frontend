@@ -34,16 +34,16 @@
     background: color-mix(in srgb, #f4f5f7 60%, transparent);
   }
 
-  td.actions {
-    display: flex;
-    gap: 8px;
-    justify-content: flex-end;
-  }
-
   th.actions-col,
   td.actions-col {
     text-align: right;
   }
+}
+
+.table-actions {
+  display: inline-flex;
+  gap: 8px;
+  justify-content: flex-end;
 }
 
 .table-empty {
