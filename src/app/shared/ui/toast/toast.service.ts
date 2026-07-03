@@ -28,6 +28,9 @@ export class ToastService {
   }
 
   fromHttpError(err: HttpErrorResponse, fallback = 'Ocurrió un error inesperado.'): void {
+    if (err.status === 0 || err.status >= 500) {
+      return; // el interceptor global ya muestra toast
+    }
     const body = err.error as ApiErrorResponse | undefined;
     const message = body?.message ?? fallback;
     this.push('error', message);
