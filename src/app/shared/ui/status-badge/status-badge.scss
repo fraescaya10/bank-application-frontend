@@ -8,11 +8,11 @@
 }
 
 .badge-active {
-  background: color-mix(in srgb, #2e9e5b 15%, transparent);
-  color: #2e9e5b;
+  background: color-mix(in srgb, var(--color-success) 15%, transparent);
+  color: var(--color-success);
 }
 
 .badge-inactive {
-  background: color-mix(in srgb, #d64545 12%, transparent);
-  color: #d64545;
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  color: var(--color-danger);
 }

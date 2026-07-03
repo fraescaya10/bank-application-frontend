@@ -8,48 +8,48 @@
 
 <div class="data-table-wrapper">
   @if (loading()) {
-    <div class="table-loading">Cargando clientes...</div>
+  <div class="table-loading">Cargando clientes...</div>
   } @else if (clientes().length === 0) {
-    <div class="table-empty">No se encontraron clientes.</div>
+  <div class="table-empty">No se encontraron clientes.</div>
   } @else {
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>Identificación</th>
-          <th>Teléfono</th>
-          <th>Dirección</th>
-          <th>Estado</th>
-          <th class="actions-col">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (cliente of clientes(); track cliente.clienteId) {
-          <tr>
-            <td>{{ cliente.nombre }}</td>
-            <td>{{ cliente.identificacion }}</td>
-            <td>{{ cliente.telefono }}</td>
-            <td>{{ cliente.direccion }}</td>
-            <td><app-status-badge [active]="cliente.estado" /></td>
-            <td class="actions-col">
-              <div class="table-actions">
-                <button
-                  type="button"
-                  class="btn btn-sm btn-secondary"
-                  [disabled]="editLoadingId() === cliente.clienteId"
-                  (click)="openEdit(cliente)"
-                >
-                  {{ editLoadingId() === cliente.clienteId ? 'Cargando...' : 'Editar' }}
-                </button>
-                <button type="button" class="btn btn-sm btn-danger" (click)="askDelete(cliente)">
-                  Eliminar
-                </button>
-              </div>
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Identificación</th>
+        <th>Dirección</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+        <th class="actions-col">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cliente of clientes(); track cliente.clienteId) {
+      <tr>
+        <td>{{ cliente.nombre }}</td>
+        <td>{{ cliente.identificacion }}</td>
+        <td>{{ cliente.direccion }}</td>
+        <td>{{ cliente.telefono }}</td>
+        <td><app-status-badge [active]="cliente.estado" /></td>
+        <td class="actions-col">
+          <div class="table-actions">
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              [disabled]="editLoadingId() === cliente.clienteId"
+              (click)="openEdit(cliente)"
+            >
+              {{ editLoadingId() === cliente.clienteId ? 'Cargando...' : 'Editar' }}
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" (click)="askDelete(cliente)">
+              Eliminar
+            </button>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
   }
 </div>
 

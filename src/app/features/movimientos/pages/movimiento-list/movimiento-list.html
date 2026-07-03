@@ -17,9 +17,10 @@
       <tr>
         <th>Fecha</th>
         <th>Cuenta</th>
+        <th>Tipo Cuenta</th>
         <th>Cliente</th>
+        <th>Movimiento</th>
         <th>Tipo</th>
-        <th>Valor</th>
         <th>Saldo</th>
         <th class="actions-col">Acciones</th>
       </tr>
@@ -27,11 +28,19 @@
     <tbody>
       @for (movimiento of movimientos(); track movimiento.id) {
       <tr>
-        <td>{{ movimiento.fecha | date: 'short' }}</td>
+        <td>{{ movimiento.fecha | date: 'dd/MM/yyyy hh:mm:ss' }}</td>
         <td>{{ movimiento.numeroCuenta }}</td>
+        <td>{{ movimiento.tipoCuenta }}</td>
         <td>{{ movimiento.clienteNombre }}</td>
+        <td>
+          <span
+            [class.debit-value]="movimiento.valor < 0"
+            [class.credit-value]="movimiento.valor > 0"
+          >
+            @if(movimiento.valor > 0) { (+) } @else { (-) } </span
+          >{{ movimiento.valor | currency:'USD':'symbol-narrow':'1.2-2' }}
+        </td>
         <td>{{ movimiento.tipoMovimiento === 'CREDITO' ? 'Crédito' : 'Débito' }}</td>
-        <td>{{ movimiento.valor | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
         <td>{{ movimiento.saldo | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
         <td class="actions-col">
           <div class="table-actions">

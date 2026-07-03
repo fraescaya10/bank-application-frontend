@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CurrencyPipe } from '@angular/common';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ClienteService } from '../../../clientes/services/cliente.service';
 import { Cliente } from '../../../clientes/models/cliente.model';
@@ -10,7 +10,7 @@ import { EstadoCuenta, EstadoCuentaPdf } from '../../models/reporte.model';
 
 @Component({
   selector: 'app-reporte-page',
-  imports: [ReactiveFormsModule, CurrencyPipe],
+  imports: [ReactiveFormsModule, CurrencyPipe, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './reporte-page.html',
   styleUrl: './reporte-page.scss',

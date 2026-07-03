@@ -48,7 +48,8 @@
   } @else {
   <div class="report-summary">
     <strong>{{ estadoCuenta()!.clienteNombre }}</strong>
-    · {{ estadoCuenta()!.fechaInicio }} a {{ estadoCuenta()!.fechaFin }}
+    - {{ estadoCuenta()!.fechaInicio | date: 'dd/MM/yyyy'}} a {{ estadoCuenta()!.fechaFin | date:
+    'dd/MM/yyyy' }}
   </div>
   <table class="data-table">
     <thead>
@@ -56,9 +57,9 @@
         <th>Número de cuenta</th>
         <th>Tipo</th>
         <th>Saldo inicial</th>
-        <th>Saldo actual</th>
         <th>Total débitos</th>
         <th>Total créditos</th>
+        <th>Saldo a la fecha</th>
       </tr>
     </thead>
     <tbody>
@@ -67,9 +68,9 @@
         <td>{{ cuenta.numeroCuenta }}</td>
         <td>{{ cuenta.tipoCuenta === 'AHORRO' ? 'Ahorro' : 'Corriente' }}</td>
         <td>{{ cuenta.saldoInicial | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
-        <td>{{ cuenta.saldo | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
         <td>{{ cuenta.totalDebitos | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
         <td>{{ cuenta.totalCreditos | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
+        <td>{{ cuenta.saldo | currency:'USD':'symbol-narrow':'1.2-2' }}</td>
       </tr>
       }
     </tbody>

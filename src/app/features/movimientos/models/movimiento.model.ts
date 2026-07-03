@@ -1,4 +1,5 @@
 export type TipoMovimiento = 'DEBITO' | 'CREDITO';
+export type TipoCuenta = 'AHORRO' | 'CORRIENTE';
 
 export interface Movimiento {
   id: number;
@@ -7,6 +8,7 @@ export interface Movimiento {
   valor: number;
   saldo: number;
   numeroCuenta: string;
+  tipoCuenta: TipoCuenta;
   clienteNombre: string;
   movimientoOrigenId: number | null;
 }
