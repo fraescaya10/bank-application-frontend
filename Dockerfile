@@ -14,7 +14,10 @@ FROM nginx:alpine AS runner
 
 COPY --from=builder /app/dist/bank-application-frontend/browser /usr/share/nginx/html
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+
+# URL del backend usada por el proxy /api. Sirve para cuando se despliega en el mismo host que el backend.
+ENV BACKEND_URL=http://app:8080
 
 EXPOSE 80
 

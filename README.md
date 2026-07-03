@@ -1,59 +1,65 @@
-# BankApplicationFrontend
+# Bank Application Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
+Frontend de una aplicación bancaria simple, desarrollado en Angular. Permite administrar clientes, sus cuentas y movimientos, y generar reportes de estado de cuenta, consumiendo la API REST del backend del proyecto.
 
-## Development server
+## Funcionalidades principales
 
-To start a local development server, run:
+- **Clientes**: alta, edición, baja y búsqueda.
+- **Cuentas**: alta, edición del límite diario de retiro, baja y búsqueda, asociadas a un cliente.
+- **Movimientos**: registro de depósitos/retiros, reversión de movimientos y búsqueda por cuenta, cliente o tipo.
+- **Reportes**: estado de cuenta por cliente y rango de fechas, con vista previa/descarga en PDF.
+
+## Stack técnico
+
+- Angular 22 con componentes standalone, signals y `ChangeDetectionStrategy.OnPush`.
+- Reactive Forms para la validación de formularios.
+- RxJS para búsquedas con debounce y manejo de flujos asíncronos.
+- Interceptor HTTP centralizado para errores de red/servidor, con un `ToastService` para notificaciones.
+- Vitest como test runner de pruebas unitarias.
+- Nginx sirviendo la build de producción detrás de un `Dockerfile` multi-stage.
+
+## Requisitos previos
+
+La aplicación necesita el backend corriendo para poder operar (no funciona de forma aislada). Ver el README del backend para levantarlo.
+
+## Servidor de desarrollo
+
+Para levantar un servidor de desarrollo local, ejecuta:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Una vez corriendo, abre el navegador en `http://localhost:4200/`. La aplicación se recarga automáticamente cada vez que modificas algún archivo fuente.
 
-## Code scaffolding
+## Build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Para compilar el proyecto, ejecuta:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Esto compila el proyecto y guarda los artefactos en el directorio `dist/`. Por defecto, el build de producción optimiza la aplicación para rendimiento y velocidad.
 
-## Running unit tests
+## Pruebas unitarias
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Para ejecutar las pruebas unitarias con [Vitest](https://vitest.dev/), usa:
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## Docker
 
-For end-to-end (e2e) testing, run:
+La app se puede levantar con Docker mediante un build multi-stage (Node para compilar, Nginx para servir). La configuración se ajusta por variables de entorno (ver `.env.example`), sin necesidad de reconstruir la imagen:
+
+- `BACKEND_URL`: URL del backend usada por el proxy `/api` de nginx. Se resuelve en tiempo de arranque del contenedor.
+- `HOST_PORT`: puerto del host que se publica hacia el contenedor (nginx siempre escucha en el 80 adentro). Default `4200` para desarrollo local; en producción normalmente `80`.
 
 ```bash
-ng e2e
+docker compose up -d --build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Si el backend corre en el mismo host (vía su propio `docker-compose`), `docker-compose.override.yml` conecta automáticamente este servicio a esa red — no requiere configuración adicional.
+- Si el backend está en otro servidor, excluye el override (`docker compose -f docker-compose.yml up -d --build`) y define `BACKEND_URL` (y opcionalmente `HOST_PORT`) en un `.env` propio apuntando a la dirección real del backend.

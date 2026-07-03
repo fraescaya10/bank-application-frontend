@@ -1,0 +1,4 @@
+networks:
+  default:
+    name: bank-application-backend_default
+    external: true
